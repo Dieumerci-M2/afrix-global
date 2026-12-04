@@ -12,10 +12,10 @@ import {
 
 import {
   Code2,
-  Smartphone,
-  BrainCircuit,
+  Languages,
   PenTool,
   Megaphone,
+  Truck,
   Users,
   GraduationCap,
   Briefcase,
@@ -25,7 +25,7 @@ import {
 export const metadata: Metadata = {
   title: "Programs — Afrix Global",
   description:
-    "The Baobab Program: industry-grade bootcamps in Web, Mobile, Data & AI, UI/UX, and Digital Marketing.",
+    "The Baobab Program: practical training in Web Development, English, Humanitarian Logistics, UI/UX, and Digital Marketing.",
 };
 
 export default async function ProgramsPage() {
@@ -38,14 +38,14 @@ export default async function ProgramsPage() {
       desc: t("tracks.web.description"),
     },
     {
-      icon: Smartphone,
-      title: t("tracks.mobile.title"),
-      desc: t("tracks.mobile.description"),
+      icon: Languages,
+      title: t("tracks.english.title"),
+      desc: t("tracks.english.description"),
     },
     {
-      icon: BrainCircuit,
-      title: t("tracks.ai.title"),
-      desc: t("tracks.ai.description"),
+      icon: Truck,
+      title: t("tracks.logistics.title"),
+      desc: t("tracks.logistics.description"),
     },
     {
       icon: PenTool,
@@ -98,7 +98,7 @@ export default async function ProgramsPage() {
 
       <Section>
         <MediaZone
-          src="/images/training.png"
+          src="/images/talents.jpg"
           alt={t("imageAlt")}
           aspect="aspect-[16/9]"
         />

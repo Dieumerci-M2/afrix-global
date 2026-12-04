@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ActionLink } from "@/components/site";
 import { useScopedI18n } from "@/locales/client";
 
@@ -8,54 +9,46 @@ export function Hero() {
   const heroT = useScopedI18n("home.hero");
 
   return (
-    <section className="relative overflow-hidden border-b border-border">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-8 lg:px-8 lg:py-28">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-sm border border-border px-3 py-1">
-            <span className="h-1.5 w-1.5 rounded-sm bg-primary" />
-            <span className="text-xs font-medium text-muted-foreground">
-              {heroT("badge")}
-            </span>
-          </div>
+    <section className="relative isolate flex h-[calc(100svh-5rem)] items-center overflow-hidden border-b border-white/15">
+      <Image
+        src="/images/hero image.jpg"
+        alt={heroT("imageAlt")}
+        fill
+        priority
+        className="-z-20 object-cover object-center"
+        sizes="100vw"
+      />
+      <div className="absolute inset-0 -z-10 bg-black/55" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
 
-          <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
-            {heroT("title")}
-          </h1>
+      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <div className="mx-auto max-w-5xl text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-5xl text-[clamp(2.25rem,6.3vw,5.25rem)] font-bold leading-[1.02] tracking-[-0.05em] text-white text-balance"
+          >
+            <span className="block">{heroT("tagline.train")},</span>
+            <span className="block text-white/80">{heroT("tagline.create")},</span>
+            <span className="block">{heroT("tagline.connect")}</span>
+          </motion.h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-            {heroT("description")}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ActionLink href="/programs">{heroT("cta.joinProgram")}</ActionLink>
-
-            <ActionLink href="/talent-4-startups" variant="outline">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap justify-center gap-3"
+          >
+            <ActionLink href="/services">
               {heroT("cta.startups")}
             </ActionLink>
 
-            <ActionLink href="/services" variant="outline">
+            <ActionLink href="/talent-4-startups" variant="outline">
               {heroT("cta.hireTalent")}
             </ActionLink>
-          </div>
+          </motion.div>
 
-          <p className="mt-10 text-sm font-medium text-foreground">
-            {heroT("tagline.train")}{" "}
-            <span className="text-muted-foreground">
-              {heroT("tagline.create")}
-            </span>{" "}
-            <span className="text-primary">{heroT("tagline.connect")}</span>
-          </p>
-        </div>
-
-        <div className="relative aspect-[5/4] overflow-hidden rounded-sm border border-border lg:aspect-[4/3]">
-          <Image
-            src="/images/hero.jpg"
-            alt={heroT("imageAlt")}
-            fill
-            priority
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
         </div>
       </div>
     </section>
